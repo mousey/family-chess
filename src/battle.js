@@ -45,6 +45,19 @@ const MOVE_FX = {
   'Petrifying Gaze': '#facc15',
   Confringo: '#f97316',
   'Avada Kedavra': '#22c55e',
+  // Super Mario — Mushroom Kingdom & Koopa Troop moves
+  'Turnip Toss': '#fef08a',
+  'Flutter Jump': '#4ade80',
+  'Green Missile': '#22c55e',
+  'Barrel Slam': '#d97706',
+  'Royal Parasol': '#f472b6',
+  Fireball: '#f97316',
+  Headbonk: '#b45309',
+  'Shell Spin': '#ef4444',
+  'Magic Blast': '#38bdf8',
+  'Stone Crush': '#94a3b8',
+  'Paint Splash': '#06b6d4',
+  'Fire Breath': '#ef4444',
 };
 
 function pieceTitle(piece) {
@@ -67,6 +80,7 @@ function resolveArenaType(attackerThemeId, defenderThemeId) {
     eevee: 'pokemon',
     wizarding: 'wizarding',
     medieval: 'medieval',
+    mario: 'mario',
   };
   if (arenaMap[attackerThemeId]) return arenaMap[attackerThemeId];
   if (arenaMap[defenderThemeId]) return arenaMap[defenderThemeId];
@@ -143,6 +157,20 @@ export function playCaptureBattle({
         <div class="battle-sprite med-defender">${defenderMarkup}</div>
       </div>
       <div class="battle-caption">⚔️ <strong>${atkName}</strong> — <em>${action}</em><br><strong>${defName}</strong> falls!</div>
+      <div class="battle-skip">Tap to skip</div>
+    `;
+  } else if (arena === 'mario') {
+    const action = atk.move ? `${atk.move}!` : 'Super Stomp!';
+    stageEl.className = `battle-stage battle-mario${fxClass}`;
+    stageEl.innerHTML = `
+      <div class="mario-clouds"></div>
+      <div class="battle-arena-row mario-row">
+        <div class="battle-sprite mario-attacker">${attackerMarkup}</div>
+        <div class="mario-burst"></div>
+        <div class="battle-sprite mario-defender">${defenderMarkup}</div>
+      </div>
+      <div class="mario-ground"></div>
+      <div class="battle-caption mario-caption">⭐ <strong>${atkName}</strong> — <em>${action}</em><br><strong>${defName}</strong> is KO’d!</div>
       <div class="battle-skip">Tap to skip</div>
     `;
   } else {

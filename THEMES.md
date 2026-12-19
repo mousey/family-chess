@@ -113,6 +113,22 @@ Human character figures in medieval attire (`medievalPiece`, `MEDIEVAL_PALETTE`,
   | `k` | King | Sword of State | Crown, beard, ermine collar, globus cruciger (orb) |
 - **Battle Arena**: `medieval` (Medieval Clash).
 
+### 9. Super Mario (`mario` / `themes/mario.json`)
+Mushroom Kingdom Heroes vs. Bowser's Koopa Troop (`MARIO_ART` + `marioPiece` in `src/themes.js`) standing on side-identifying plinths (`marioBase(color)`).
+- **Side Plinths**:
+  - **White (Mushroom Kingdom Heroes)**: Gold `?` Block plinth (`#facc15` with `#92400e` rim and coin-shine highlights).
+  - **Black (Bowser's Koopa Troop)**: Dark Castle Stone & Lava plinth (`#1e293b` with `#ef4444` rim and orange ember highlights).
+- **Characters & Signature Moves (`THEME_CHARACTERS.mario`)**:
+  | Key | White Character | Move | Black Character | Move |
+  | :--- | :--- | :--- | :--- | :--- |
+  | `p` (Pawn) | **Toad** | Turnip Toss | **Goomba** | Headbonk |
+  | `n` (Knight) | **Yoshi** | Flutter Jump | **Koopa Paratroopa** | Shell Spin |
+  | `b` (Bishop) | **Luigi** | Green Missile | **Kamek** | Magic Blast |
+  | `r` (Rook) | **Donkey Kong** | Barrel Slam | **Thwomp** | Stone Crush |
+  | `q` (Queen) | **Princess Peach** | Royal Parasol | **Bowser Jr.** | Paint Splash |
+  | `k` (King) | **Mario** | Fireball | **Bowser** | Fire Breath |
+- **Battle Arena**: `mario` (Mushroom Kingdom Battle).
+
 ---
 
 ## 3. Capture Battle Animations (`src/battle.js` & `styles.css`)
@@ -121,7 +137,7 @@ When **Settings → Capture Battle Animation** (`settings.captureAnimation`) is 
 
 ### Mixed-Theme Resolution & Character Lookup
 Because White and Black can use different themes:
-1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `eevee` → `pokemon`, `wizarding`, `medieval`) first, then defender's special theme, otherwise `standard`.
+1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `eevee` → `pokemon`, `wizarding`, `medieval`, `mario`) first, then defender's special theme, otherwise `standard`.
 2. `describePiece(themeId, piece)` calls `getPieceCharacter(themeId, piece.color, piece.type)` from `src/themes.js` to get `{ name, move }`, falling back to a generic title (e.g. `"White Queen"`) for non-character themes.
 3. `MOVE_FX` in `src/battle.js` maps each signature move string to a hex colour and sets the `--fx` CSS custom property (plus `.has-fx` class) on `#battleStage`.
 
@@ -134,6 +150,7 @@ In all cases, the attacker sprite is rendered with `attackerThemeId` and the def
 | `pokemon` | `.battle-pokemon` | Classic Game Boy DMG green LCD (`#9bbc0f` background, `#306230` border, scanlines, monospace HUD) showing uppercase character names. Attacker lunges (`gbLunge`), a move-type coloured screen flash plays (`.gb-flash` / `gbFlash` using `--fx`), defender HP drops to 0% (`gbHpDrop`), defender flashes (`gbHit`) and faints (`gbFaint`), with dialog: `"[CHARACTER] used [MOVE]! Foe [DEFENDER] fainted!"`. |
 | `wizarding` | `.battle-wizarding` | Dark starry dueling hall (`#2e1065` → `#090617`). Attacker casts (`wizCast`), firing a glowing spell beam (`wizBeam`) coloured by `--fx` (e.g. green for *Avada Kedavra*, red for *Expelliarmus*, blue for *Petrificus Totalus*; defaults to `.beam-gryffindor` / `.beam-slytherin`) into a matching burst (`wizBurst`) that blasts the defender away (`wizBlast`). Caption: `✨ [Attacker]: “[Spell]!” [Defender] is defeated!`. |
 | `medieval` | `.battle-medieval` | Torchlit stone/amber arena (`#292524` → `#451a03`). Attacker charges across (`medCharge`), triggers a golden sword-slash arc (`medSlash`), and the defender topples (`medFall`). Caption: `⚔️ [Attacker] — [Move]! [Defender] falls!`. |
+| `mario` | `.battle-mario` | Mushroom Kingdom sky-blue stage with clouds and grass-topped brick ground. Attacker leaps across (`marioJump`), triggers a move-coloured starburst (`.mario-burst` using `--fx`), and the defender squashes and gets bopped off-screen (`marioBop`). Caption: `⭐ [Attacker] — [Move]! [Defender] is KO’d!`. |
 | `standard` | `.battle-standard` | Dark slate arena matching the app UI. Attacker dashes (`medCharge`), triggers an accent impact ring (`std-impact` / `wizBurst`), and the defender topples (`medFall`). |
 
 ---
