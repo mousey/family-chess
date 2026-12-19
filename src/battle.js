@@ -58,6 +58,13 @@ const MOVE_FX = {
   'Stone Crush': '#94a3b8',
   'Paint Splash': '#06b6d4',
   'Fire Breath': '#ef4444',
+  // Christmas — North Pole festive moves
+  'Candy Cane Whack': '#ef4444',
+  'Antler Dash': '#f59e0b',
+  'Snowball Barrage': '#bae6fd',
+  'Tinsel Storm': '#4ade80',
+  'Gingerbread Blitz': '#fb923c',
+  'Sleigh Bells Slam': '#fde047',
 };
 
 function pieceTitle(piece) {
@@ -81,6 +88,7 @@ function resolveArenaType(attackerThemeId, defenderThemeId) {
     wizarding: 'wizarding',
     medieval: 'medieval',
     mario: 'mario',
+    christmas: 'christmas',
   };
   if (arenaMap[attackerThemeId]) return arenaMap[attackerThemeId];
   if (arenaMap[defenderThemeId]) return arenaMap[defenderThemeId];
@@ -171,6 +179,20 @@ export function playCaptureBattle({
       </div>
       <div class="mario-ground"></div>
       <div class="battle-caption mario-caption">⭐ <strong>${atkName}</strong> — <em>${action}</em><br><strong>${defName}</strong> is KO’d!</div>
+      <div class="battle-skip">Tap to skip</div>
+    `;
+  } else if (arena === 'christmas') {
+    const action = atk.move ? `${atk.move}!` : 'Festive Flurry!';
+    stageEl.className = `battle-stage battle-christmas${fxClass}`;
+    stageEl.innerHTML = `
+      <div class="xmas-snow"></div>
+      <div class="battle-arena-row xmas-row">
+        <div class="battle-sprite xmas-attacker">${attackerMarkup}</div>
+        <div class="xmas-burst"></div>
+        <div class="battle-sprite xmas-defender">${defenderMarkup}</div>
+      </div>
+      <div class="xmas-ground"></div>
+      <div class="battle-caption xmas-caption">🎄 <strong>${atkName}</strong> — <em>${action}</em><br><strong>${defName}</strong> is snowed under!</div>
       <div class="battle-skip">Tap to skip</div>
     `;
   } else {

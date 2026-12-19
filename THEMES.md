@@ -129,6 +129,22 @@ Mushroom Kingdom Heroes vs. Bowser's Koopa Troop (`MARIO_ART` + `marioPiece` in 
   | `k` (King) | **Mario** | Fireball | **Bowser** | Fire Breath |
 - **Battle Arena**: `mario` (Mushroom Kingdom Battle).
 
+### 10. Christmas (`christmas` / `themes/christmas.json`)
+Festive North Pole chess set (`CHRISTMAS_PALETTE` + `christmasPiece` in `src/themes.js`) pitting **Red Team** (White) against **Green Team** (Black) on side-identifying holiday plinths (`xmasBase(color)`).
+- **Side Plinths & Palettes**:
+  - **White (Festive Red Team)**: Crimson red plinth (`#dc2626`) with gold rim (`#facc15`), red suits/hats/scarves/harnesses, and a snow-flocked red-decorated Christmas Tree.
+  - **Black (Festive Green Team)**: Deep evergreen plinth (`#15803d`) with frost-silver rim (`#e2e8f0`), evergreen suits/hats/scarves/harnesses, and a classic deep-pine Christmas Tree.
+- **Characters & Signature Moves (`THEME_CHARACTERS.christmas`)**:
+  | Key | Character | Signature Move | Visual Highlights |
+  | :--- | :--- | :--- | :--- |
+  | `p` (Pawn) | **Elf** | Candy Cane Whack | Pointed ears, curled-toe shoes with bells, floppy elf hat, striped candy cane |
+  | `n` (Knight) | **Reindeer** | Antler Dash | Branching antlers with festive bow, jingle-bell harness & saddle, shiny nose |
+  | `b` (Bishop) | **Snowman** | Snowball Barrage | Stacked snowballs, carrot nose, top hat with holly, wrapped winter scarf & mittens |
+  | `r` (Rook) | **Christmas Tree** | Tinsel Storm | Layered pine tiers, festive pot with wrapped gifts, garlands, baubles, gold star |
+  | `q` (Queen) | **Mrs. Claus** | Gingerbread Blitz | Silver hair bun with ribbon bow, round spectacles, aproned holiday gown, festive wreath |
+  | `k` (King) | **Santa** | Sleigh Bells Slam | Fluffy white beard & moustache, fur-trimmed coat, gold-buckled belt, Santa hat, candy-cane staff |
+- **Battle Arena**: `christmas` (Winter Wonderland Battle).
+
 ---
 
 ## 3. Capture Battle Animations (`src/battle.js` & `styles.css`)
@@ -137,7 +153,7 @@ When **Settings → Capture Battle Animation** (`settings.captureAnimation`) is 
 
 ### Mixed-Theme Resolution & Character Lookup
 Because White and Black can use different themes:
-1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `eevee` → `pokemon`, `wizarding`, `medieval`, `mario`) first, then defender's special theme, otherwise `standard`.
+1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `eevee` → `pokemon`, `wizarding`, `medieval`, `mario`, `christmas`) first, then defender's special theme, otherwise `standard`.
 2. `describePiece(themeId, piece)` calls `getPieceCharacter(themeId, piece.color, piece.type)` from `src/themes.js` to get `{ name, move }`, falling back to a generic title (e.g. `"White Queen"`) for non-character themes.
 3. `MOVE_FX` in `src/battle.js` maps each signature move string to a hex colour and sets the `--fx` CSS custom property (plus `.has-fx` class) on `#battleStage`.
 
@@ -151,6 +167,7 @@ In all cases, the attacker sprite is rendered with `attackerThemeId` and the def
 | `wizarding` | `.battle-wizarding` | Dark starry dueling hall (`#2e1065` → `#090617`). Attacker casts (`wizCast`), firing a glowing spell beam (`wizBeam`) coloured by `--fx` (e.g. green for *Avada Kedavra*, red for *Expelliarmus*, blue for *Petrificus Totalus*; defaults to `.beam-gryffindor` / `.beam-slytherin`) into a matching burst (`wizBurst`) that blasts the defender away (`wizBlast`). Caption: `✨ [Attacker]: “[Spell]!” [Defender] is defeated!`. |
 | `medieval` | `.battle-medieval` | Torchlit stone/amber arena (`#292524` → `#451a03`). Attacker charges across (`medCharge`), triggers a golden sword-slash arc (`medSlash`), and the defender topples (`medFall`). Caption: `⚔️ [Attacker] — [Move]! [Defender] falls!`. |
 | `mario` | `.battle-mario` | Mushroom Kingdom sky-blue stage with clouds and grass-topped brick ground. Attacker leaps across (`marioJump`), triggers a move-coloured starburst (`.mario-burst` using `--fx`), and the defender squashes and gets bopped off-screen (`marioBop`). Caption: `⭐ [Attacker] — [Move]! [Defender] is KO’d!`. |
+| `christmas` | `.battle-christmas` | Starry North Pole night sky (`#0b192c` → `#3b6998`) with crimson-and-gold border, drifting snowflakes (`xmasSnow`), and snowy ground bank. Attacker dashes across (`xmasDash`), triggers a move-coloured starlight burst (`.xmas-burst` using `--fx`), and the defender tumbles away (`xmasTumble`). Caption: `🎄 [Attacker] — [Move]! [Defender] is snowed under!`. |
 | `standard` | `.battle-standard` | Dark slate arena matching the app UI. Attacker dashes (`medCharge`), triggers an accent impact ring (`std-impact` / `wizBurst`), and the defender topples (`medFall`). |
 
 ---

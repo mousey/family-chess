@@ -1318,6 +1318,242 @@ function marioPiece(color, type) {
 }
 
 /* ==================================================================
+ * CHRISTMAS
+ * White = Festive Red Team (Crimson & Gold plinth)
+ * Black = Festive Green Team (Evergreen & Frost Silver plinth)
+ * Pawn=Elf, Knight=Reindeer, Bishop=Snowman,
+ * Rook=Christmas Tree, Queen=Mrs. Claus, King=Santa
+ * ================================================================== */
+const XM = '#1c1917';
+const XM_SKIN = '#fed7aa';
+
+const CHRISTMAS_PALETTE = {
+  w: {
+    main: '#dc2626',
+    dark: '#991b1b',
+    light: '#f87171',
+    trim: '#facc15',
+    accent: '#16a34a',
+    plinth: '#dc2626',
+    rim: '#facc15',
+    dot: '#fef08a',
+    treeFill: '#f0f9ff',
+    treeEdge: '#15803d',
+    treePot: '#dc2626',
+    orbA: '#dc2626',
+    orbB: '#facc15',
+    garland: '#dc2626',
+    nose: '#ef4444',
+  },
+  b: {
+    main: '#15803d',
+    dark: '#14532d',
+    light: '#4ade80',
+    trim: '#e2e8f0',
+    accent: '#dc2626',
+    plinth: '#15803d',
+    rim: '#e2e8f0',
+    dot: '#bbf7d0',
+    treeFill: '#15803d',
+    treeEdge: '#14532d',
+    treePot: '#14532d',
+    orbA: '#4ade80',
+    orbB: '#e2e8f0',
+    garland: '#facc15',
+    nose: '#78350f',
+  },
+};
+
+function xmasBase(color) {
+  const c = CHRISTMAS_PALETTE[color] || CHRISTMAS_PALETTE.w;
+  return (
+    `<ellipse cx="22.5" cy="40.5" rx="12.5" ry="3" fill="${c.plinth}" stroke="${c.rim}" stroke-width="1.5"/>` +
+    `<circle cx="15.5" cy="40.5" r="0.7" fill="${c.dot}"/><circle cx="29.5" cy="40.5" r="0.7" fill="${c.dot}"/>`
+  );
+}
+
+function christmasPiece(color, type) {
+  const c = CHRISTMAS_PALETTE[color] || CHRISTMAS_PALETTE.w;
+  let art = '';
+
+  switch (type) {
+    // Elf (Pawn)
+    case 'p':
+      art = `
+        <path d="M13.5 38.8 C13.5 36.6 16 36.2 19.5 36.5 V39.2 H15 C13.5 39.2 12.6 38.2 13.5 38.8Z" fill="${c.main}" ${st(XM, 1.1)}/>
+        <path d="M31.5 38.8 C31.5 36.6 29 36.2 25.5 36.5 V39.2 H30 C31.5 39.2 32.4 38.2 31.5 38.8Z" fill="${c.main}" ${st(XM, 1.1)}/>
+        <circle cx="13.2" cy="37.4" r="1" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <circle cx="31.8" cy="37.4" r="1" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <path d="M15.5 37.2 L17.2 27.5 H27.8 L29.5 37.2 L26.2 35.8 L22.5 37.8 L18.8 35.8Z" fill="${c.main}" ${st(XM, 1.3)}/>
+        <path d="M16.4 32.5 H28.6" stroke="#1c1917" stroke-width="2.2"/>
+        <rect x="20.7" y="31.1" width="3.6" height="2.8" rx="0.5" fill="#facc15" ${st(XM, 0.8)}/>
+        <path d="M16.5 27.5 L19 29.8 L22.5 27.8 L26 29.8 L28.5 27.5 L26.8 25.8 H18.2Z" fill="#f8fafc" ${st(XM, 1.1)}/>
+        ${outlinedStroke('M33.5 36.5 V24.5 C33.5 21.8 37.2 21.8 37.2 24.5', '#ffffff', 1.8, XM)}
+        <path d="M33.5 33.8 V31.6 M33.5 29.2 V27 M34.4 22.8 L36.1 23.2" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="32.5" cy="30.5" r="1.7" fill="${c.main}" ${st(XM, 0.9)}/>
+        <path d="M16.5 20 L11.5 18.2 L16.2 22.2Z" fill="${XM_SKIN}" ${st(XM, 1.1)}/>
+        <path d="M28.5 20 L33.5 18.2 L28.8 22.2Z" fill="${XM_SKIN}" ${st(XM, 1.1)}/>
+        <circle cx="22.5" cy="20.8" r="6" fill="${XM_SKIN}" ${st(XM, 1.3)}/>
+        <path d="M15.5 17 C16 11 20 6.5 27.5 6.5 C30 6.5 31.5 8.5 30.8 10.5 C28.5 9.8 27 11.8 29.2 17Z" fill="${c.main}" ${st(XM, 1.3)}/>
+        <ellipse cx="22.5" cy="17.2" rx="7.2" ry="2.2" fill="#f8fafc" ${st(XM, 1.1)}/>
+        <circle cx="31.2" cy="10.2" r="2.1" fill="${c.trim}" ${st(XM, 1)}/>
+        ${shinyEye(20.1, 20.6, 1.1, 1.4, '#111827')}
+        ${shinyEye(24.9, 20.6, 1.1, 1.4, '#111827')}
+        <circle cx="18.2" cy="22.7" r="1.1" fill="#fda4af"/>
+        <circle cx="26.8" cy="22.7" r="1.1" fill="#fda4af"/>
+        <path d="M20.5 23.8 Q22.5 25.4 24.5 23.8" fill="none" ${st(XM, 0.95)}/>
+      `;
+      break;
+
+    // Reindeer (Knight)
+    case 'n':
+      art = `
+        ${outlinedStroke('M18 11.5 L15 5.2 M16.4 8.2 L12.8 7.5 M15.6 6.8 L17.6 4.2', '#78350f', 1.4, XM)}
+        ${outlinedStroke('M24.5 11 L28.5 4.8 M26.5 7.8 L30.2 7.2 M27.5 6.2 L25.8 3.6', '#78350f', 1.4, XM)}
+        <path d="M21 10.2 L18.5 8.8 L19.5 11.2Z M21.5 10.2 L24 8.8 L23 11.2Z" fill="${c.main}" ${st(XM, 0.8)}/>
+        <circle cx="21.2" cy="10.2" r="1.1" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <path d="M14.5 38.5 C14 31.5 16 26.5 19 23.5 L15 22.5 C11 22 9.5 19.2 11 16.5 C12.5 13.8 16.5 11.5 21 10.8 C26.5 10 31.5 14 32.5 21 C33.2 26.5 32 32.5 31.5 38.5Z" fill="#b45309" ${st(XM, 1.4)}/>
+        <path d="M15.5 36.2 H20 V38.5 H15.5Z M26.5 36.2 H31 V38.5 H26.5Z" fill="#451a03" ${st(XM, 0.9)}/>
+        <path d="M17.5 35 C17 30 19 26.5 22 25.5 C23.5 28.5 23 33 21 36.5Z" fill="#fef3c7"/>
+        <path d="M23.5 23.5 C27 22.5 31.5 24 32.5 29.5 C29.5 31 25.5 30.5 23.5 27.5Z" fill="${c.main}" ${st(XM, 1.2)}/>
+        <path d="M24.2 28.5 Q28 30 32.2 28.8" fill="none" stroke="${c.trim}" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M16.5 22.8 Q22.5 26 28.8 22.2 L29.5 24.8 Q22.5 28.5 15.8 25.2Z" fill="${c.main}" ${st(XM, 1.1)}/>
+        <circle cx="19" cy="25.6" r="1.3" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <circle cx="22.8" cy="26.5" r="1.3" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <circle cx="26.6" cy="25.4" r="1.3" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <path d="M25 12.2 L29.5 10.5 L27.5 15Z" fill="#92400e" ${st(XM, 1.1)}/>
+        <ellipse cx="13.2" cy="18.6" rx="3.4" ry="2.4" fill="#fef3c7"/>
+        ${shinyEye(17.8, 15.5, 1.35, 1.7, '#111827')}
+        <circle cx="10.4" cy="17.8" r="2.2" fill="${c.nose}" ${st(XM, 1)}/>
+        <circle cx="9.8" cy="17.1" r="0.65" fill="#ffffff"/>
+        <path d="M11.6 20.6 Q13.6 21.8 15.5 20.8" fill="none" ${st(XM, 0.9)}/>
+      `;
+      break;
+
+    // Snowman (Bishop)
+    case 'b':
+      art = `
+        ${outlinedStroke('M14.5 29 L8.5 25', '#78350f', 1.4, XM)}
+        ${outlinedStroke('M30.5 29 L36.5 25', '#78350f', 1.4, XM)}
+        <circle cx="8" cy="24.5" r="2.2" fill="${c.main}" ${st(XM, 1)}/>
+        <circle cx="37" cy="24.5" r="2.2" fill="${c.main}" ${st(XM, 1)}/>
+        <ellipse cx="22.5" cy="32.2" rx="9.8" ry="7.4" fill="#ffffff" ${st(XM, 1.4)}/>
+        <path d="M15.2 35.2 C17.5 37.8 27.5 37.8 29.8 35.2" fill="none" stroke="#bae6fd" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="22.5" cy="30.2" r="1.3" fill="${c.main}" ${st(XM, 0.7)}/>
+        <circle cx="22.5" cy="33.8" r="1.3" fill="${c.main}" ${st(XM, 0.7)}/>
+        <circle cx="22.5" cy="37.2" r="1.2" fill="${c.main}" ${st(XM, 0.7)}/>
+        <circle cx="22.5" cy="19.8" r="6.8" fill="#ffffff" ${st(XM, 1.4)}/>
+        <path d="M15.5 24.5 Q22.5 27.5 29.5 24.5 L29 27.2 Q22.5 30 16 27.2Z" fill="${c.main}" ${st(XM, 1.1)}/>
+        <path d="M24.8 26.2 L28.5 33.8 L24.6 34.4 L22.2 27.2Z" fill="${c.main}" ${st(XM, 1.1)}/>
+        <path d="M23.5 29.5 L26.6 29 M24.5 32 L27.6 31.5" stroke="${c.trim}" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M16.5 14 L17.8 5.2 H27.2 L28.5 14Z" fill="${c.main}" ${st(XM, 1.3)}/>
+        <rect x="17" y="11.2" width="11" height="2.4" fill="${c.trim}" ${st(XM, 0.8)}/>
+        <ellipse cx="22.5" cy="14" rx="8.8" ry="2" fill="${c.dark}" ${st(XM, 1.2)}/>
+        <circle cx="27.2" cy="12.2" r="1.2" fill="${c.accent}" ${st(XM, 0.6)}/>
+        ${shinyEye(19.9, 18.8, 1.1, 1.25, '#111827')}
+        ${shinyEye(25.1, 18.8, 1.1, 1.25, '#111827')}
+        <path d="M22.5 19.6 L28.8 21 L22.5 22Z" fill="#f97316" ${st(XM, 0.9)}/>
+        <circle cx="19.6" cy="22.8" r="0.6" fill="#111827"/>
+        <circle cx="21.1" cy="23.6" r="0.6" fill="#111827"/>
+        <circle cx="22.8" cy="23.8" r="0.6" fill="#111827"/>
+        <circle cx="24.4" cy="23.3" r="0.6" fill="#111827"/>
+      `;
+      break;
+
+    // Christmas Tree (Rook)
+    case 'r':
+      art = `
+        <path d="M17 34 H28 L26.8 39 H18.2Z" fill="${c.treePot}" ${st(XM, 1.3)}/>
+        <path d="M17.4 36.2 H27.6" stroke="${c.trim}" stroke-width="1.4"/>
+        <rect x="10.5" y="34.2" width="5.6" height="4.8" rx="0.7" fill="${c.main}" ${st(XM, 1)}/>
+        <path d="M13.3 34.2 V39 M10.5 36.6 H16.1" stroke="${c.trim}" stroke-width="1.1"/>
+        <rect x="28.9" y="34.2" width="5.6" height="4.8" rx="0.7" fill="${c.main}" ${st(XM, 1)}/>
+        <path d="M31.7 34.2 V39 M28.9 36.6 H34.5" stroke="${c.trim}" stroke-width="1.1"/>
+        <path d="M10 34.2 L16.2 25.5 H28.8 L35 34.2 Q28.8 36 22.5 34.8 Q16.2 36 10 34.2Z" fill="${c.treeEdge}" ${st(XM, 1.3)}/>
+        <path d="M10.8 33.4 L16.5 25.6 H28.5 L34.2 33.4 Q28.5 34.8 22.5 33.8 Q16.5 34.8 10.8 33.4Z" fill="${c.treeFill}"/>
+        <path d="M12.5 26.8 L18 18.2 H27 L32.5 26.8 Q27.5 28.4 22.5 27.3 Q17.5 28.4 12.5 26.8Z" fill="${c.treeEdge}" ${st(XM, 1.3)}/>
+        <path d="M13.3 26.1 L18.2 18.4 H26.8 L31.7 26.1 Q27.2 27.3 22.5 26.4 Q17.8 27.3 13.3 26.1Z" fill="${c.treeFill}"/>
+        <path d="M15.5 19.2 L22.5 9.2 L29.5 19.2 Q26 20.6 22.5 19.6 Q19 20.6 15.5 19.2Z" fill="${c.treeEdge}" ${st(XM, 1.3)}/>
+        <path d="M16.3 18.6 L22.5 10.1 L28.7 18.6 Q25.8 19.6 22.5 18.8 Q19.2 19.6 16.3 18.6Z" fill="${c.treeFill}"/>
+        <path d="M17.2 16.8 Q22.5 19.6 27.8 16.8 M14.4 24.4 Q22.5 28 30.6 24.4 M12.2 31.6 Q22.5 35.6 32.8 31.6" fill="none" stroke="${c.garland}" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="19.5" cy="16.4" r="1.4" fill="${c.orbA}" ${st(XM, 0.65)}/>
+        <circle cx="25.5" cy="17.2" r="1.3" fill="${c.orbB}" ${st(XM, 0.65)}/>
+        <circle cx="17.2" cy="23.8" r="1.5" fill="${c.orbB}" ${st(XM, 0.65)}/>
+        <circle cx="22.8" cy="24.5" r="1.6" fill="${c.orbA}" ${st(XM, 0.65)}/>
+        <circle cx="28.2" cy="23.6" r="1.4" fill="${c.orbA}" ${st(XM, 0.65)}/>
+        <circle cx="15.5" cy="31.2" r="1.6" fill="${c.orbA}" ${st(XM, 0.65)}/>
+        <circle cx="22.5" cy="31.8" r="1.6" fill="${c.orbB}" ${st(XM, 0.65)}/>
+        <circle cx="29.4" cy="31.2" r="1.6" fill="${c.orbA}" ${st(XM, 0.65)}/>
+        <path d="M22.5 2.4 L23.9 5.5 L27.3 5.9 L24.8 8.1 L25.4 11.4 L22.5 9.8 L19.6 11.4 L20.2 8.1 L17.7 5.9 L21.1 5.5Z" fill="#facc15" ${st(XM, 1)}/>
+      `;
+      break;
+
+    // Mrs. Claus (Queen)
+    case 'q':
+      art = `
+        <circle cx="22.5" cy="9.2" r="4.6" fill="#f1f5f9" ${st(XM, 1.3)}/>
+        <path d="M17.5 11.2 L15 9.2 L17.8 13Z M27.5 11.2 L30 9.2 L27.2 13Z" fill="${c.main}" ${st(XM, 0.9)}/>
+        <path d="M18.2 11.2 Q22.5 9.6 26.8 11.2" fill="none" stroke="${c.main}" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="22.5" cy="10.4" r="1.2" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <path d="M9.5 39 C11 31 15 26 22.5 26 C30 26 34 31 35.5 39Z" fill="${c.main}" ${st(XM, 1.4)}/>
+        <path d="M10.4 38.2 Q22.5 39.8 34.6 38.2" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M16.5 29.2 H28.5 L29.6 38.2 Q22.5 39.5 15.4 38.2Z" fill="#f8fafc" ${st(XM, 1.1)}/>
+        <path d="M15.2 28.8 Q22.5 30.8 29.8 28.8" fill="none" stroke="${c.trim}" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M16.2 26.2 Q22.5 29.4 28.8 26.2 L27.5 24.4 H17.5Z" fill="#f8fafc" ${st(XM, 1.1)}/>
+        <circle cx="22.5" cy="27.5" r="1.2" fill="${c.trim}" ${st(XM, 0.7)}/>
+        <circle cx="15.8" cy="18.2" r="3" fill="#f1f5f9" ${st(XM, 1.1)}/>
+        <circle cx="29.2" cy="18.2" r="3" fill="#f1f5f9" ${st(XM, 1.1)}/>
+        <ellipse cx="22.5" cy="19.2" rx="5.8" ry="6" fill="${XM_SKIN}" ${st(XM, 1.3)}/>
+        <path d="M16.6 18.2 C16.8 13.5 19.6 12.2 22.5 12.6 C25.4 12.2 28.2 13.5 28.4 18.2 C26.2 15.6 24.2 15.8 22.5 14.6 C20.8 15.8 18.8 15.6 16.6 18.2Z" fill="#f1f5f9" ${st(XM, 1.1)}/>
+        <circle cx="20.1" cy="19.2" r="2" fill="#e0f2fe" fill-opacity="0.35" stroke="#d97706" stroke-width="0.9"/>
+        <circle cx="24.9" cy="19.2" r="2" fill="#e0f2fe" fill-opacity="0.35" stroke="#d97706" stroke-width="0.9"/>
+        <path d="M22.1 19.2 H22.9" stroke="#d97706" stroke-width="0.9"/>
+        <circle cx="20.1" cy="19.2" r="0.85" fill="#111827"/>
+        <circle cx="24.9" cy="19.2" r="0.85" fill="#111827"/>
+        <circle cx="18.2" cy="21.5" r="1.1" fill="#fda4af"/>
+        <circle cx="26.8" cy="21.5" r="1.1" fill="#fda4af"/>
+        <path d="M20.6 22.8 Q22.5 24.2 24.4 22.8" fill="none" stroke="#be123c" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="35.2" cy="31.5" r="3.6" fill="#15803d" ${st(XM, 1.1)}/>
+        <circle cx="35.2" cy="31.5" r="1.5" fill="#f8fafc" ${st(XM, 0.8)}/>
+        <circle cx="35.2" cy="28.3" r="0.85" fill="${c.main}"/>
+        <circle cx="37.8" cy="32.2" r="0.7" fill="${c.trim}"/>
+        <circle cx="32.8" cy="32.8" r="0.7" fill="${c.trim}"/>
+      `;
+      break;
+
+    // Santa (King)
+    case 'k':
+      art = `
+        ${outlinedStroke('M36.5 38.2 V14.5 C36.5 11.2 40.5 11.2 40.5 14.5', '#ffffff', 1.9, XM)}
+        <path d="M36.5 34.5 V32 M36.5 29.2 V26.8 M36.5 24 V21.6 M36.5 18.8 V16.4 M37.5 12.2 L39.4 12.7" fill="none" stroke="#dc2626" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M9 39 C10 30 14.5 25.5 22.5 25.5 C30.5 25.5 35 30 36 39Z" fill="${c.main}" ${st(XM, 1.4)}/>
+        <rect x="20.4" y="26.5" width="4.2" height="12.2" fill="#f8fafc" ${st(XM, 0.9)}/>
+        <path d="M9.8 38.2 Q22.5 39.8 35.2 38.2" fill="none" stroke="#f8fafc" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M11.6 33.2 H33.4" stroke="#1c1917" stroke-width="2.8"/>
+        <rect x="19.8" y="31.3" width="5.4" height="3.8" rx="0.6" fill="#facc15" ${st(XM, 0.9)}/>
+        <rect x="21.3" y="32.4" width="2.4" height="1.6" fill="#1c1917"/>
+        <circle cx="10.2" cy="33.5" r="2.2" fill="#f8fafc" ${st(XM, 1.1)}/>
+        <circle cx="35.6" cy="30.8" r="2.2" fill="#f8fafc" ${st(XM, 1.1)}/>
+        <ellipse cx="22.5" cy="18.2" rx="6" ry="5.6" fill="${XM_SKIN}" ${st(XM, 1.3)}/>
+        <path d="M15.4 19.6 C14.5 25.2 17.4 30.8 22.5 31.8 C27.6 30.8 30.5 25.2 29.6 19.6 C27.4 21.8 17.6 21.8 15.4 19.6Z" fill="#ffffff" ${st(XM, 1.3)}/>
+        <path d="M19.8 25.5 Q20.5 28.2 20 29.8 M25.2 25.5 Q24.5 28.2 25 29.8 M22.5 25.2 V30.2" fill="none" stroke="#cbd5e1" stroke-width="0.8"/>
+        <path d="M17.8 21.6 C19.8 20.1 21.6 20.5 22.5 21.4 C23.4 20.5 25.2 20.1 27.2 21.6 C25.6 23.1 23.6 22.9 22.5 22.2 C21.4 22.9 19.4 23.1 17.8 21.6Z" fill="#f8fafc" ${st(XM, 0.9)}/>
+        ${shinyEye(20, 17.4, 1.05, 1.3, '#111827')}
+        ${shinyEye(25, 17.4, 1.05, 1.3, '#111827')}
+        <circle cx="22.5" cy="19.6" r="1.4" fill="#f87171" ${st(XM, 0.7)}/>
+        <circle cx="18.1" cy="19.4" r="1.1" fill="#fda4af"/>
+        <circle cx="26.9" cy="19.4" r="1.1" fill="#fda4af"/>
+        <path d="M14.8 14.8 C15.2 7.8 19.5 4.2 26.8 4.8 C30.5 5.1 33 7.6 32.6 11.2 C29.8 10.2 28.5 11.6 30.2 14.8Z" fill="${c.main}" ${st(XM, 1.4)}/>
+        <ellipse cx="22.5" cy="14.6" rx="8.2" ry="2.5" fill="#ffffff" ${st(XM, 1.2)}/>
+        <circle cx="33.2" cy="11.4" r="2.4" fill="#ffffff" ${st(XM, 1.1)}/>
+      `;
+      break;
+  }
+
+  return wrapSvg(xmasBase(color) + art);
+}
+
+/* ==================================================================
  * Character names & signature moves used by the capture battle.
  * Format: themeId -> color -> pieceType -> [displayName, moveName]
  * ================================================================== */
@@ -1341,6 +1577,10 @@ const THEME_CHARACTERS = {
   mario: {
     w: { p: ['Toad', 'Turnip Toss'], n: ['Yoshi', 'Flutter Jump'], b: ['Luigi', 'Green Missile'], r: ['Donkey Kong', 'Barrel Slam'], q: ['Princess Peach', 'Royal Parasol'], k: ['Mario', 'Fireball'] },
     b: { p: ['Goomba', 'Headbonk'], n: ['Koopa Paratroopa', 'Shell Spin'], b: ['Kamek', 'Magic Blast'], r: ['Thwomp', 'Stone Crush'], q: ['Bowser Jr.', 'Paint Splash'], k: ['Bowser', 'Fire Breath'] },
+  },
+  christmas: {
+    w: { p: ['Elf', 'Candy Cane Whack'], n: ['Reindeer', 'Antler Dash'], b: ['Snowman', 'Snowball Barrage'], r: ['Christmas Tree', 'Tinsel Storm'], q: ['Mrs. Claus', 'Gingerbread Blitz'], k: ['Santa', 'Sleigh Bells Slam'] },
+    b: { p: ['Elf', 'Candy Cane Whack'], n: ['Reindeer', 'Antler Dash'], b: ['Snowman', 'Snowball Barrage'], r: ['Christmas Tree', 'Tinsel Storm'], q: ['Mrs. Claus', 'Gingerbread Blitz'], k: ['Santa', 'Sleigh Bells Slam'] },
   },
 };
 
@@ -1404,6 +1644,12 @@ export const BUILTIN_PIECE_THEMES = {
     name: 'Super Mario',
     builtin: true,
     getSvg: marioPiece,
+  },
+  christmas: {
+    id: 'christmas',
+    name: 'Christmas',
+    builtin: true,
+    getSvg: christmasPiece,
   },
 };
 

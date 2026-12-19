@@ -1109,4 +1109,98 @@ html, body {
   100% { transform: translateY(58px) rotate(95deg) scale(0.65); opacity: 0; }
 }
 
+/* 6. Christmas Winter Wonderland Battle */
+.battle-christmas {
+  background: linear-gradient(180deg, #0b192c 0%, #1e3a5f 60%, #3b6998 100%);
+  border: 4px solid #dc2626;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 0 0 2px #facc15;
+  color: #f8fafc;
+}
 
+.battle-christmas .battle-skip {
+  color: #fef08a;
+  opacity: 0.85;
+}
+
+.xmas-snow {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    38px 18px 0 -1px rgba(255, 255, 255, 0.7),
+    88px 6px 0 0px rgba(255, 255, 255, 0.85),
+    136px 28px 0 -1px rgba(254, 240, 138, 0.8),
+    182px 12px 0 1px rgba(255, 255, 255, 0.75),
+    236px 24px 0 -1px rgba(255, 255, 255, 0.85),
+    290px 8px 0 0px rgba(254, 240, 138, 0.75),
+    330px 26px 0 -1px rgba(255, 255, 255, 0.8),
+    62px 54px 0 0px rgba(255, 255, 255, 0.65),
+    158px 64px 0 -1px rgba(255, 255, 255, 0.7),
+    264px 58px 0 0px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  animation: xmasSnow 1.9s linear forwards;
+}
+
+.xmas-row {
+  z-index: 1;
+  padding-bottom: 2px;
+}
+
+.xmas-ground {
+  height: 14px;
+  margin: 0 -18px 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 65%, #bae6fd 100%);
+  border-top: 3px solid #f8fafc;
+  border-bottom: 2px solid #7dd3fc;
+}
+
+.xmas-caption {
+  background: rgba(15, 23, 42, 0.84);
+  border: 2px solid #22c55e;
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-top: 6px;
+  color: #f8fafc;
+}
+
+.xmas-attacker {
+  animation: xmasDash 0.7s ease-in-out 0.12s;
+}
+
+.xmas-burst {
+  position: absolute;
+  right: 22px;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, var(--fx, #fde047) 46%, transparent 72%);
+  box-shadow: 0 0 22px var(--fx, #fde047);
+  opacity: 0;
+  transform: scale(0.2);
+  animation: wizBurst 0.52s ease-out 0.45s forwards;
+}
+
+.xmas-defender {
+  animation: xmasTumble 0.7s ease-in 0.5s forwards;
+}
+
+@keyframes xmasSnow {
+  0% { transform: translate(0, 0); opacity: 0.9; }
+  100% { transform: translate(-10px, 68px); opacity: 0.35; }
+}
+
+@keyframes xmasDash {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  45% { transform: translate(78px, -24px) rotate(6deg) scale(1.1); }
+  65% { transform: translate(116px, -4px) scale(1.06); }
+}
+
+@keyframes xmasTumble {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  30% { transform: translate(10px, -16px) rotate(-14deg) scale(1.05); opacity: 0.95; }
+  100% { transform: translate(38px, 44px) rotate(110deg) scale(0.5); opacity: 0; }
+}
