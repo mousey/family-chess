@@ -8,18 +8,20 @@ This document describes all piece themes, board color palettes, and capture batt
 
 | File | Responsibility |
 | :--- | :--- |
-| `src/themes.js` | Defines `BUILTIN_PIECE_THEMES`, `BOARD_THEMES`, `PIECE_KEYS`, `renderPieceMarkup()`, custom theme `localStorage` persistence (`chess_custom_piece_themes_v1`), and JSON template generation. |
-| `src/battle.js` | Implements `playCaptureBattle()` and `resolveArenaType()`, rendering theme-aware capture animations using the actual attacker and defender piece markup. |
-| `styles.css` | Contains `.battle-stage` arena styles and `@keyframes` animations for each battle style. |
+| `src/themes.js` | Defines `BUILTIN_PIECE_THEMES`, `BOARD_THEMES`, `PIECE_KEYS`, `THEME_CHARACTERS`, `getPieceCharacter()`, `renderPieceMarkup()`, custom theme `localStorage` persistence (`chess_custom_piece_themes_v1`), and JSON template generation. |
+| `src/battle.js` | Implements `playCaptureBattle()`, `resolveArenaType()`, and `MOVE_FX`, rendering theme-aware capture animations with character names, signature moves, and per-move effect colours (`--fx`). |
+| `styles.css` | Contains `.battle-stage` arena styles, `--fx` overrides (`.gb-flash`, `.battle-wizarding.has-fx`), and `@keyframes` animations for each battle style. |
 | `src/app.js` | Stores `settings.whitePieceTheme`, `settings.blackPieceTheme`, `settings.boardTheme`, and `settings.captureAnimation` (off by default). Uses `getPieceThemeForColor(color)` so White and Black can use different themes simultaneously. |
 | `themes/*.json` | Standalone exportable JSON theme packs (`pokemon.json`, `harry-potter.json`, `medieval-humans.json`). |
 
-### Piece Key Convention
+### Piece Key Convention & SVG Guidelines
 Every theme maps 12 piece keys (`PIECE_KEYS` in `src/themes.js`):
 - **White**: `wp` (Pawn), `wn` (Knight), `wb` (Bishop), `wr` (Rook), `wq` (Queen), `wk` (King)
 - **Black**: `bp` (Pawn), `bn` (Knight), `bb` (Bishop), `br` (Rook), `bq` (Queen), `bk` (King)
 
 All built-in SVG pieces use `wrapSvg(body, '0 0 45 45')` so they scale crisply inside any square or battle sprite container.
+- **No `<defs>` gradient IDs**: Many SVGs are rendered inline simultaneously on the board, so avoid IDs that would collide across pieces.
+- **No duplicate SVG attributes**: Use the `st(color, width)` helper for stroke attributes, `outlinedStroke(d, color, width, outline)` for outlined limbs/tails, and `shinyEye(cx, cy, rx, ry, iris, pupil)` for character eyes.
 
 ---
 
@@ -47,46 +49,52 @@ Chunky, rounded kid-friendly silhouettes (`playfulPiece` in `src/themes.js`).
 Modified Classic Staunton (`highContrastPiece` in `src/themes.js`) with thickened outlines (`stroke-width="2.4"` for White, `2.1` with `#f8fafc` white halo stroke on `#000000` fill for Black) for bright outdoor visibility.
 - **Battle Arena**: `standard`.
 
-### 5. Pokémon Style (`pokemon` / `themes/pokemon.json`)
-Retro monster-battler inspired pieces (`pokemonPiece` in `src/themes.js`).
-- **Colors**:
-  - **White (Electric/Fire)**: `#facc15` main, `#ef4444` accent, `#713f12` stroke, `#fef08a` base.
-  - **Black (Shadow/Psychic)**: `#4c1d95` main, `#a855f7` accent, `#0f0720` stroke, `#2e1065` base, `#f43f5e` eyes.
-- **Pieces**:
-  - `wp` / `bp`: Pokéball / Shadow Orb buddy with center button.
-  - `wn` / `bn`: Electric Fox / Shadow Hound with pointed ears and cheek/shoulder mark.
-  - `wb` / `bb`: Mystic Psychic / Ghost creature with forehead gem.
-  - `wr` / `br`: Armored Rock / Bastion Guardian with visor eyes.
-  - `wq` / `bq`: Crowned Star Champion with 5-point star emblem.
-  - `wk` / `bk`: Crowned Mascot / Shadow Legend with lightning bolt crest.
+### 5. Pokémon (`pokemon` / `themes/pokemon.json`)
+Full character illustrations (`POKEMON_ART` + `pokemonPiece` in `src/themes.js`) standing on side-identifying ball plinths (`pokeBase(color)`).
+- **Side Plinths**:
+  - **White (Kanto Heroes)**: Classic red-and-white Poké Ball base.
+  - **Black (Ghost / Dark / Legendary Rivals)**: Purple Master Ball base.
+- **Characters & Signature Moves (`THEME_CHARACTERS.pokemon`)**:
+  | Key | White Character | Move | Black Character | Move |
+  | :--- | :--- | :--- | :--- | :--- |
+  | `p` (Pawn) | **Pikachu** | Thunderbolt | **Gastly** | Lick |
+  | `n` (Knight) | **Ponyta** | Flame Charge | **Umbreon** | Dark Pulse |
+  | `b` (Bishop) | **Bulbasaur** | Vine Whip | **Haunter** | Shadow Punch |
+  | `r` (Rook) | **Snorlax** | Body Slam | **Onix** | Rock Slide |
+  | `q` (Queen) | **Mew** | Psychic | **Gengar** | Shadow Ball |
+  | `k` (King) | **Charizard** | Flamethrower | **Mewtwo** | Psystrike |
 - **Battle Arena**: `pokemon` (Game Boy LCD Battle).
 
-### 6. Wizarding World (`wizarding` / `themes/harry-potter.json`)
-Wizard-school inspired pieces (`wizardingPiece` in `src/themes.js`).
-- **Colors**:
-  - **White (Gryffindor)**: `#991b1b` crimson robes, `#fbbf24` gold trim, `#fde68a` skin, `#78350f` hat.
-  - **Black (Slytherin)**: `#064e3b` emerald robes, `#34d399` trim, `#cbd5e1` skin, `#1e293b` hat.
-- **Pieces**:
-  - `wp` / `bp`: Wizard Student with house scarf, round glasses, and forehead scar/mark.
-  - `wn` / `bn`: Broomstick Seeker chasing a winged Snitch.
-  - `wb` / `bb`: Pointed Sorting/Wizard Hat with house band.
-  - `wr` / `br`: Castle Turret with pointed roof and arched window.
-  - `wq` / `bq`: Witch in flowing robes with tiara and glowing wand.
-  - `wk` / `bk`: Bearded Arch-Wizard (White) / Dark Lord (Black) with pointed hat/crest and wand.
+### 6. Harry Potter (`wizarding` / `themes/harry-potter.json`)
+Character portraits (`HARRY_POTTER_ART` + `wizardingPiece` in `src/themes.js`) with side-identifying house plinths (`hpBase(color)`) and curly-hair helper (`hairCurls`).
+- **Side Plinths**:
+  - **White (Order / Hogwarts)**: Scarlet plinth with gold rim.
+  - **Black (Death Eaters / Dark Forces)**: Emerald plinth with silver rim (dark robes outlined in `#64748b` for contrast on dark squares).
+- **Characters & Signature Moves (`THEME_CHARACTERS.wizarding`)**:
+  | Key | White Character | Move | Black Character | Move |
+  | :--- | :--- | :--- | :--- | :--- |
+  | `p` (Pawn) | **Hedwig** (carrying letter) | Owl Post Swoop | **Dementor** | Dementor's Kiss |
+  | `n` (Knight) | **Buckbeak** | Hippogriff Charge | **Thestral** | Shadow Gallop |
+  | `b` (Bishop) | **Harry Potter** (scar, glasses, scarf) | Expelliarmus | **Severus Snape** | Sectumsempra |
+  | `r` (Rook) | **Hagrid** (with pink umbrella) | Umbrella Hex | **The Basilisk** | Petrifying Gaze |
+  | `q` (Queen) | **Hermione Granger** (with book & wand) | Petrificus Totalus | **Bellatrix Lestrange** | Confringo |
+  | `k` (King) | **Albus Dumbledore** (starry hat & beard) | Expulso | **Lord Voldemort** (with Nagini) | Avada Kedavra |
 - **Battle Arena**: `wizarding` (Wizard's Duel).
 
 ### 7. Medieval Humans (`medieval` / `themes/medieval-humans.json`)
-Human character busts and figures in medieval attire (`medievalPiece` in `src/themes.js`).
-- **Colors**:
-  - **White (Ivory/Gold Kingdom)**: `#e2e8f0` tunic, `#f8fafc` armor, `#d97706` gold/amber trim, `#fde68a` skin.
-  - **Black (Charcoal/Crimson Kingdom)**: `#334155` tunic, `#1e293b` armor, `#ef4444` crimson trim, `#d6b48c` skin.
-- **Pieces**:
-  - `wp` / `bp`: Medieval Peasant / Foot Soldier in tunic and cap.
-  - `wn` / `bn`: Armored Knight in visored helm with plumed crest.
-  - `wb` / `bb`: Medieval Cleric / Bishop in vestments and cross-adorned mitre.
-  - `wr` / `br`: Castle Guard / Warden in chainmail coif with heater shield.
-  - `wq` / `bq`: Medieval Queen in royal gown and jeweled coronet.
-  - `wk` / `bk`: Medieval King in ermine-trimmed cloak, beard, and crown.
+Human character figures in medieval attire (`medievalPiece`, `MEDIEVAL_PALETTE`, `MEDIEVAL_SKIN` in `src/themes.js`). Skin tones vary by role (`MEDIEVAL_SKIN`) rather than by side, while armour, heraldry, and plinths clearly separate White and Black.
+- **Colors & Plinths**:
+  - **White (Ivory & Royal Blue/Gold Kingdom)**: Ivory plinth with gold rim (`#d97706`), white/silver armour, royal blue royal mantles, gold crosses/emblems.
+  - **Black (Dark Stone & Crimson Kingdom)**: Dark stone plinth with crimson rim (`#dc2626`), charcoal/slate armour, deep crimson mantles and crosses.
+- **Characters & Signature Moves (`THEME_CHARACTERS.medieval`)**:
+  | Key | Piece | Signature Move | Visual |
+  | :--- | :--- | :--- | :--- |
+  | `p` | Foot Soldier | Spear Thrust | Kettle helmet, tabard with cross, upright spear |
+  | `n` | Knight | Lance Charge | Visored great helm with plume, heater shield, lance |
+  | `b` | Bishop | Crozier Smite | Cross-adorned mitre, vestments, golden crozier |
+  | `r` | Castle Guard | Halberd Sweep | Coif/helmet, tower-emblem surcoat, halberd |
+  | `q` | Queen | Royal Decree | Jeweled crown, veil, royal mantle, sceptre |
+  | `k` | King | Sword of State | Crown, beard, ermine collar, globus cruciger (orb) |
 - **Battle Arena**: `medieval` (Medieval Clash).
 
 ---
@@ -95,21 +103,21 @@ Human character busts and figures in medieval attire (`medievalPiece` in `src/th
 
 When **Settings → Capture Battle Animation** (`settings.captureAnimation`) is enabled (default `false`), any capturing move triggers `playCaptureBattle()` in `src/battle.js` inside `#battleModal` (`#battleStage`).
 
-### Mixed-Theme Resolution
-Because White and Black can use different themes, `resolveArenaType(attackerThemeId, defenderThemeId)` in `src/battle.js` selects the arena as follows:
-1. If `attackerThemeId` is `'pokemon'`, `'wizarding'`, or `'medieval'`, use that arena.
-2. Otherwise, if `defenderThemeId` is one of those three special themes, use the defender's arena.
-3. Otherwise, use `'standard'`.
+### Mixed-Theme Resolution & Character Lookup
+Because White and Black can use different themes:
+1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `wizarding` / `medieval`) first, then defender's special theme, otherwise `standard`.
+2. `describePiece(themeId, piece)` calls `getPieceCharacter(themeId, piece.color, piece.type)` from `src/themes.js` to get `{ name, move }`, falling back to a generic title (e.g. `"White Queen"`) for non-character themes.
+3. `MOVE_FX` in `src/battle.js` maps each signature move string to a hex colour and sets the `--fx` CSS custom property (plus `.has-fx` class) on `#battleStage`.
 
-In all cases, the attacker sprite is rendered with `attackerThemeId` and the defender sprite with `defenderThemeId`. Each animation lasts **1650ms** and can be skipped immediately by tapping anywhere on `#battleModal`.
+In all cases, the attacker sprite is rendered with `attackerThemeId` and the defender sprite with `defenderThemeId`. Each animation lasts **1900ms** and can be skipped immediately by tapping anywhere on `#battleModal`.
 
 ### Arena Styles
 
 | Arena ID | CSS Class | Visuals & Keyframes |
 | :--- | :--- | :--- |
-| `pokemon` | `.battle-pokemon` | Classic Game Boy DMG green LCD (`#9bbc0f` background, `#306230` border, scanline gradient, monospace HUD). Defender HP bar drops to 0% (`gbHpDrop`), attacker lunges (`gbLunge`), defender flashes (`gbHit`) and drops off-screen (`gbFaint`), with dialog: `"[ATTACKER] used TAKEDOWN! It's super effective!"`. |
-| `wizarding` | `.battle-wizarding` | Dark starry dueling hall (`#2e1065` → `#090617`). Attacker lunges to cast (`wizCast`), firing a glowing spell beam (`wizBeam`: `.beam-gryffindor` scarlet/gold for White, `.beam-slytherin` emerald for Black) into a spark burst (`wizBurst`) that blasts the defender away (`wizBlast`). |
-| `medieval` | `.battle-medieval` | Torchlit stone/amber arena (`#292524` → `#451a03`). Attacker charges across (`medCharge`), triggers a golden sword-slash arc (`medSlash`), and the defender topples (`medFall`). |
+| `pokemon` | `.battle-pokemon` | Classic Game Boy DMG green LCD (`#9bbc0f` background, `#306230` border, scanlines, monospace HUD) showing uppercase character names. Attacker lunges (`gbLunge`), a move-type coloured screen flash plays (`.gb-flash` / `gbFlash` using `--fx`), defender HP drops to 0% (`gbHpDrop`), defender flashes (`gbHit`) and faints (`gbFaint`), with dialog: `"[CHARACTER] used [MOVE]! Foe [DEFENDER] fainted!"`. |
+| `wizarding` | `.battle-wizarding` | Dark starry dueling hall (`#2e1065` → `#090617`). Attacker casts (`wizCast`), firing a glowing spell beam (`wizBeam`) coloured by `--fx` (e.g. green for *Avada Kedavra*, red for *Expelliarmus*, blue for *Petrificus Totalus*; defaults to `.beam-gryffindor` / `.beam-slytherin`) into a matching burst (`wizBurst`) that blasts the defender away (`wizBlast`). Caption: `✨ [Attacker]: “[Spell]!” [Defender] is defeated!`. |
+| `medieval` | `.battle-medieval` | Torchlit stone/amber arena (`#292524` → `#451a03`). Attacker charges across (`medCharge`), triggers a golden sword-slash arc (`medSlash`), and the defender topples (`medFall`). Caption: `⚔️ [Attacker] — [Move]! [Defender] falls!`. |
 | `standard` | `.battle-standard` | Dark slate arena matching the app UI. Attacker dashes (`medCharge`), triggers an accent impact ring (`std-impact` / `wizBurst`), and the defender topples (`medFall`). |
 
 ---
@@ -130,8 +138,8 @@ In all cases, the attacker sprite is rendered with `attackerThemeId` and the def
 ### Adding a New Built-In Piece Theme
 1. **Create the SVG generator** in `src/themes.js`:
    - Write `function myNewPiece(color, type)` handling `type` in `'p' | 'n' | 'b' | 'r' | 'q' | 'k'` for both `color === 'w'` and `color === 'b'`.
-   - Wrap every piece with `wrapSvg(...)` (`viewBox="0 0 45 45"`).
-   - Ensure strong contrast between White and Black pieces on both light and dark board squares.
+   - Wrap every piece with `wrapSvg(...)` (`viewBox="0 0 45 45"`). Avoid `<defs>` IDs and duplicate attributes; reuse `st()`, `outlinedStroke()`, and `shinyEye()` where helpful.
+   - Give White and Black unmistakable side markers (e.g. distinct plinths or palettes) and strong contrast on both light and dark squares.
 2. **Register it** in `BUILTIN_PIECE_THEMES` in `src/themes.js`:
    ```js
    myTheme: {
@@ -141,14 +149,21 @@ In all cases, the attacker sprite is rendered with `attackerThemeId` and the def
      getSvg: myNewPiece,
    },
    ```
-3. *(Optional)* **Add a custom Capture Battle Arena**:
+3. *(Optional)* **Add character names & signature moves**:
+   - Add an entry under `THEME_CHARACTERS.myTheme` in `src/themes.js` mapping `w` and `b` → `p|n|b|r|q|k` → `[displayName, moveName]`.
+   - Add each `moveName` to `MOVE_FX` in `src/battle.js` to give it a custom `--fx` colour.
+4. *(Optional)* **Add a custom Capture Battle Arena**:
    - In `src/battle.js`, add `'myTheme'` to the `special` Set in `resolveArenaType()`.
    - Add an `else if (arena === 'myTheme')` branch in `playCaptureBattle()` setting `stageEl.className = 'battle-stage battle-mytheme'` and rendering the HTML markup.
    - Add `.battle-mytheme` and its `@keyframes` animations to `styles.css`.
-4. *(Optional)* **Export a standalone JSON pack** in `themes/my-theme.json` with `{ "name": "...", "pieces": { "wp": "<svg...", ... } }`.
+5. *(Optional)* **Export a standalone JSON pack** in `themes/my-theme.json` with `{ "name": "...", "pieces": { "wp": "<svg...", ... } }`.
 
 ### Amending an Existing Theme or Animation
-- **Piece visuals**: Edit the corresponding `switch (type)` case in `src/themes.js` (e.g. `pokemonPiece`, `wizardingPiece`, `medievalPiece`). If a standalone JSON exists in `themes/`, regenerate it so it stays in sync.
+- **Piece visuals**: Edit `POKEMON_ART`, `HARRY_POTTER_ART`, or `medievalPiece` (or the classic/modern/playful/highContrast functions) in `src/themes.js`. If a standalone JSON exists in `themes/`, regenerate it so it stays in sync:
+  ```bash
+  node --input-type=module -e "import fs from 'node:fs'; import {BUILTIN_PIECE_THEMES,PIECE_KEYS} from './src/themes.js'; const m={pokemon:'pokemon.json',wizarding:'harry-potter.json',medieval:'medieval-humans.json'}; for(const [id,f] of Object.entries(m)){const t=BUILTIN_PIECE_THEMES[id];const p={};for(const k of PIECE_KEYS)p[k]=t.getSvg(k[0],k[1]);fs.writeFileSync('themes/'+f,JSON.stringify({name:t.name,pieces:p},null,2));}"
+  ```
+- **Character names / moves**: Edit `THEME_CHARACTERS` in `src/themes.js` and `MOVE_FX` in `src/battle.js`.
 - **Battle animation**: Edit the HTML template in `src/battle.js` and its CSS classes/keyframes in `styles.css`.
 
 ### Verification After Edits

@@ -852,6 +852,37 @@ html, body {
   to { opacity: 0; transform: translateY(34px) scale(0.7); }
 }
 
+/* Move-type screen flash (colour comes from --fx set in battle.js). */
+.gb-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--fx, #e0f8d0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  animation: gbFlash 0.5s steps(4, end) 0.3s;
+}
+
+@keyframes gbFlash {
+  0%, 100% { opacity: 0; }
+  25%, 75% { opacity: 0.55; }
+  50% { opacity: 0.1; }
+}
+
+.battle-pokemon.has-fx .gb-defender svg {
+  filter: drop-shadow(0 0 6px var(--fx));
+}
+
+/* Per-spell colour overrides (Avada Kedavra green, Petrificus blue, ...). */
+.battle-wizarding.has-fx .wiz-beam {
+  background: linear-gradient(90deg, #fff, var(--fx), #fff);
+  box-shadow: 0 0 18px var(--fx), 0 0 34px var(--fx);
+}
+
+.battle-wizarding.has-fx .wiz-burst {
+  background: radial-gradient(circle, #fff 0%, var(--fx) 45%, transparent 72%);
+}
+
 /* 2. Harry Potter / Wizard's Duel */
 .battle-wizarding {
   background: radial-gradient(circle at 50% 35%, #2e1065 0%, #090617 85%);
