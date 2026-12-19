@@ -506,6 +506,201 @@ function pokemonPiece(color, type) {
 }
 
 /* ==================================================================
+ * EEVEE & EEVEELUTIONS
+ * Pawn=Eevee, Knight=Flareon, Bishop=Jolteon,
+ * Rook=Vaporeon, Queen=Espeon, King=Umbreon.
+ * White = lighter sunlit shades (Poké Ball plinth)
+ * Black = darker moonlit shades (Master Ball plinth)
+ * ================================================================== */
+const EEVEE_PALETTE = {
+  w: {
+    eeveeFur: '#e7b980',
+    eeveeMane: '#fffbeb',
+    eeveeInner: '#92400e',
+    eeveeEye: '#451a03',
+    flareFur: '#fb923c',
+    flareMane: '#fde047',
+    flareInner: '#9a3412',
+    joltFur: '#fde047',
+    joltRuff: '#ffffff',
+    joltInner: '#854d0e',
+    vapBody: '#67e8f9',
+    vapFin: '#38bdf8',
+    vapFrill: '#f0f9ff',
+    vapRidge: '#0284c7',
+    espBody: '#e9d5ff',
+    espInner: '#a855f7',
+    espGem: '#f43f5e',
+    espEye: '#7e22ce',
+    umbBody: '#64748b',
+    umbRing: '#fef08a',
+    umbEye: '#f87171',
+    umbPupil: '#7f1d1d',
+    umbStroke: '#1e293b',
+  },
+  b: {
+    eeveeFur: '#854d27',
+    eeveeMane: '#d6b081',
+    eeveeInner: '#3b1d0a',
+    eeveeEye: '#1c1917',
+    flareFur: '#c2410c',
+    flareMane: '#d97706',
+    flareInner: '#431407',
+    joltFur: '#ca8a04',
+    joltRuff: '#cbd5e1',
+    joltInner: '#422006',
+    vapBody: '#0e7490',
+    vapFin: '#1d4ed8',
+    vapFrill: '#94a3b8',
+    vapRidge: '#1e3a8a',
+    espBody: '#7e22ce',
+    espInner: '#3b0764',
+    espGem: '#be123c',
+    espEye: '#3b0764',
+    umbBody: '#1e2430',
+    umbRing: '#eab308',
+    umbEye: '#dc2626',
+    umbPupil: '#450a0a',
+    umbStroke: '#05070c',
+  },
+};
+
+function eeveePiece(color, type) {
+  const c = EEVEE_PALETTE[color];
+  let art = '';
+
+  switch (type) {
+    // Eevee (Pawn)
+    case 'p':
+      art = `
+        <path d="M28 36 C35 35.5 39.5 30 38.5 23.5 C36 24.5 34 26 33.5 28 C32 29.5 30 32.5 27.5 34Z" fill="${c.eeveeFur}" ${st(PK)}/>
+        <path d="M34.2 26.8 L35.4 25 L36.5 26.2 L38.5 23.5 C39 26.2 38.2 28.8 36.2 30.2 L35 28.5 L33.8 29.5Z" fill="${c.eeveeMane}"/>
+        <path d="M15.5 38.5 C15 32.5 17.5 28 22.5 28 C27.5 28 30 32.5 29.5 38.5Z" fill="${c.eeveeFur}" ${st(PK)}/>
+        <path d="M19.5 32.5 V38.5 M25.5 32.5 V38.5" stroke="${PK}" stroke-width="0.9"/>
+        <path d="M14 27.5 C12.5 25 15 23 17.5 24 C19 22 21.5 22.5 22.5 24 C23.5 22.5 26 22 27.5 24 C30 23 32.5 25 31 27.5 C31.5 30 28.5 31.5 26 30.5 C24.5 32.5 20.5 32.5 19 30.5 C16.5 31.5 13.5 30 14 27.5Z" fill="${c.eeveeMane}" ${st(PK, 1.2)}/>
+        <path d="M16.5 16.5 L8.5 5.5 L20.5 13Z" fill="${c.eeveeFur}" ${st(PK)}/>
+        <path d="M15.5 15 L10.8 8 L18.5 13Z" fill="${c.eeveeInner}"/>
+        <path d="M28.5 16.5 L36.5 5.5 L24.5 13Z" fill="${c.eeveeFur}" ${st(PK)}/>
+        <path d="M29.5 15 L34.2 8 L26.5 13Z" fill="${c.eeveeInner}"/>
+        <ellipse cx="22.5" cy="19.2" rx="7.5" ry="6.8" fill="${c.eeveeFur}" ${st(PK)}/>
+        <path d="M20.5 12.6 L22.5 9.8 L24.5 12.6" fill="${c.eeveeFur}" ${st(PK, 1.1)}/>
+        ${shinyEye(19.2, 19.2, 1.6, 2.0, c.eeveeEye)}
+        ${shinyEye(25.8, 19.2, 1.6, 2.0, c.eeveeEye)}
+        <polygon points="22,21.2 23,21.2 22.5,21.9" fill="${PK}"/>
+        <path d="M20.8 22.8 Q21.7 23.7 22.5 22.8 Q23.3 23.7 24.2 22.8" fill="none" ${st(PK, 0.9)}/>
+      `;
+      break;
+
+    // Flareon (Knight)
+    case 'n':
+      art = `
+        <path d="M28.5 37 C36.5 36 41 29.5 39.5 21.5 C37 22.5 35.5 24.5 34.5 23 C33 25 32.5 28 30 31.5Z" fill="${c.flareMane}" ${st(PK)}/>
+        <path d="M15 38.5 C14.5 32 17 27.5 22.5 27.5 C28 27.5 30.5 32 30 38.5Z" fill="${c.flareFur}" ${st(PK)}/>
+        <path d="M19.3 32.5 V38.5 M25.7 32.5 V38.5" stroke="${PK}" stroke-width="0.9"/>
+        <path d="M13 27.5 C11.5 24.5 14.5 22.5 17 23.8 C19 21.8 21.5 22.2 22.5 23.8 C23.5 22.2 26 21.8 28 23.8 C30.5 22.5 33.5 24.5 32 27.5 C32.5 30.2 29.5 32 26.5 31 C24.5 33.2 20.5 33.2 18.5 31 C15.5 32 12.5 30.2 13 27.5Z" fill="${c.flareMane}" ${st(PK, 1.2)}/>
+        <path d="M16.5 16.5 L9 4.5 L20.5 13Z" fill="${c.flareFur}" ${st(PK)}/>
+        <path d="M15.4 14.8 L11.2 7.5 L18.5 13Z" fill="${c.flareInner}"/>
+        <path d="M28.5 16.5 L36 4.5 L24.5 13Z" fill="${c.flareFur}" ${st(PK)}/>
+        <path d="M29.6 14.8 L33.8 7.5 L26.5 13Z" fill="${c.flareInner}"/>
+        <ellipse cx="22.5" cy="19.2" rx="7.3" ry="6.6" fill="${c.flareFur}" ${st(PK)}/>
+        <path d="M19.5 13.4 C19.5 9.8 22.2 7.5 23.2 6.8 C23.5 9.2 25.5 10.2 25.2 13.4 C23.8 14.2 21.2 14.2 19.5 13.4Z" fill="${c.flareMane}" ${st(PK, 1.1)}/>
+        ${shinyEye(19.3, 19.2, 1.5, 1.9, '#1c1917')}
+        ${shinyEye(25.7, 19.2, 1.5, 1.9, '#1c1917')}
+        <polygon points="22,21.2 23,21.2 22.5,21.8" fill="${PK}"/>
+        <path d="M21 22.8 Q22.5 23.9 24 22.8" fill="none" ${st(PK, 0.9)}/>
+      `;
+      break;
+
+    // Jolteon (Bishop)
+    case 'b':
+      art = `
+        <path d="M29 31 L36.5 27.5 L33.5 31.5 L38.5 31.5 L32 36.5Z" fill="${c.joltFur}" ${st(PK, 1.2)}/>
+        <path d="M15.5 38.5 C15 32 17.5 27.5 22.5 27.5 C27.5 27.5 30 32 29.5 38.5Z" fill="${c.joltFur}" ${st(PK)}/>
+        <path d="M19.5 32.5 V38.5 M25.5 32.5 V38.5" stroke="${PK}" stroke-width="0.9"/>
+        <path d="M11 26.5 L15.5 24 L13 21.5 L18.5 23.5 L22.5 25 L26.5 23.5 L32 21.5 L29.5 24 L34 26.5 L28.5 28.5 L30.5 31.8 L25 29.8 L22.5 33.2 L20 29.8 L14.5 31.8 L16.5 28.5Z" fill="${c.joltRuff}" ${st(PK, 1.1)}/>
+        <path d="M16.5 16.5 L9 3.5 L20.8 12.8Z" fill="${c.joltFur}" ${st(PK)}/>
+        <path d="M15.4 14.5 L11.5 7 L18.7 12.6Z" fill="${c.joltInner}"/>
+        <path d="M28.5 16.5 L36 3.5 L24.2 12.8Z" fill="${c.joltFur}" ${st(PK)}/>
+        <path d="M29.6 14.5 L33.5 7 L26.3 12.6Z" fill="${c.joltInner}"/>
+        <path d="M15 20.5 L11.5 19.5 L14 22.5Z M30 20.5 L33.5 19.5 L31 22.5Z" fill="${c.joltFur}" ${st(PK, 1)}/>
+        <ellipse cx="22.5" cy="19" rx="7.2" ry="6.5" fill="${c.joltFur}" ${st(PK)}/>
+        <path d="M19.8 13 L21.5 9.5 L22.8 12 L24.5 10 L25 13" fill="${c.joltFur}" ${st(PK, 1)}/>
+        ${shinyEye(19.4, 19.2, 1.5, 1.8, '#111827')}
+        ${shinyEye(25.6, 19.2, 1.5, 1.8, '#111827')}
+        <polygon points="22,21.2 23,21.2 22.5,21.8" fill="${PK}"/>
+        <path d="M21 22.8 Q22.5 23.6 24 22.8" fill="none" ${st(PK, 0.9)}/>
+      `;
+      break;
+
+    // Vaporeon (Rook)
+    case 'r':
+      art = `
+        <path d="M28.5 37 C34.5 37 37.5 32.5 36.8 27 C36 27 34.5 28.5 33.5 30.5 C32 33 30 34.5 28 35Z" fill="${c.vapBody}" ${st(PK)}/>
+        <path d="M36.5 27.5 C34.5 24 36.5 21 39 20.5 C38.5 23 39.2 24.8 41.2 25.8 C39.5 27.8 37.8 28.2 36.5 27.5Z" fill="${c.vapFin}" ${st(PK, 1.1)}/>
+        <path d="M15.2 38.5 C14.5 32 17 27.5 22.5 27.5 C28 27.5 30.5 32 29.8 38.5Z" fill="${c.vapBody}" ${st(PK)}/>
+        <path d="M19.5 32.5 V38.5 M25.5 32.5 V38.5" stroke="${PK}" stroke-width="0.9"/>
+        <path d="M12.5 26 C12 23.5 15.5 23 18 24.5 C20 23.5 25 23.5 27 24.5 C29.5 23 33 23.5 32.5 26 C31.5 28.8 28 29.8 26 28.8 C24.2 30.6 20.8 30.6 19 28.8 C17 29.8 13.5 28.8 12.5 26Z" fill="${c.vapFrill}" ${st(PK, 1.1)}/>
+        <path d="M15.8 18 C11 17.5 7.5 14 7.5 11.5 C10.5 11 14 12.5 16.8 15Z" fill="${c.vapFin}" ${st(PK, 1.2)}/>
+        <path d="M10 13.2 L14.5 15.4 M11.5 15.2 L15 16.5" stroke="${c.vapRidge}" stroke-width="0.8"/>
+        <path d="M29.2 18 C34 17.5 37.5 14 37.5 11.5 C34.5 11 31 12.5 28.2 15Z" fill="${c.vapFin}" ${st(PK, 1.2)}/>
+        <path d="M35 13.2 L30.5 15.4 M33.5 15.2 L30 16.5" stroke="${c.vapRidge}" stroke-width="0.8"/>
+        <path d="M20.2 13.5 L22.5 5.2 L24.8 13.5Z" fill="${c.vapFin}" ${st(PK, 1.2)}/>
+        <line x1="22.5" y1="6.8" x2="22.5" y2="12.5" stroke="${c.vapRidge}" stroke-width="0.9"/>
+        <ellipse cx="22.5" cy="19.5" rx="7.2" ry="6.5" fill="${c.vapBody}" ${st(PK)}/>
+        ${shinyEye(19.4, 19.5, 1.5, 1.9, '#0f172a')}
+        ${shinyEye(25.6, 19.5, 1.5, 1.9, '#0f172a')}
+        <polygon points="22,21.5 23,21.5 22.5,22.1" fill="${PK}"/>
+        <path d="M21 23 Q22.5 24 24 23" fill="none" ${st(PK, 0.9)}/>
+      `;
+      break;
+
+    // Espeon (Queen)
+    case 'q':
+      art = `
+        ${outlinedStroke('M28 35.5 C34.5 35.5 37.5 30.5 36.5 24.5', c.espBody, 2.2, PK)}
+        ${outlinedStroke('M36.5 24.8 C35 21.5 36.5 18.8 38.5 18', c.espBody, 1.5, PK)}
+        ${outlinedStroke('M36.5 24.8 C39.2 22.8 40.5 20.5 40.8 18.5', c.espBody, 1.5, PK)}
+        <path d="M15.5 38.5 C15 31.5 17.5 26.5 22.5 26.5 C27.5 26.5 30 31.5 29.5 38.5Z" fill="${c.espBody}" ${st(PK)}/>
+        <path d="M19.5 31.5 V38.5 M25.5 31.5 V38.5" stroke="${PK}" stroke-width="0.9"/>
+        <path d="M16.5 16.5 L8.5 4 L20.8 12.8Z" fill="${c.espBody}" ${st(PK)}/>
+        <path d="M15.2 14.5 L11.2 7.5 L18.5 12.6Z" fill="${c.espInner}"/>
+        <path d="M28.5 16.5 L36.5 4 L24.2 12.8Z" fill="${c.espBody}" ${st(PK)}/>
+        <path d="M29.8 14.5 L33.8 7.5 L26.5 12.6Z" fill="${c.espInner}"/>
+        <path d="M15.2 21 L11 22 L15.5 23.2Z M29.8 21 L34 22 L29.5 23.2Z" fill="${c.espBody}" ${st(PK, 1)}/>
+        <ellipse cx="22.5" cy="19" rx="7.3" ry="6.7" fill="${c.espBody}" ${st(PK)}/>
+        <circle cx="22.5" cy="15.7" r="1.6" fill="${c.espGem}" ${st(PK, 0.8)}/>
+        <circle cx="22.1" cy="15.3" r="0.45" fill="#ffffff"/>
+        ${shinyEye(19.2, 19.6, 1.6, 2.0, c.espEye)}
+        ${shinyEye(25.8, 19.6, 1.6, 2.0, c.espEye)}
+        <path d="M21.2 23.1 Q22.5 24 23.8 23.1" fill="none" ${st(PK, 0.85)}/>
+      `;
+      break;
+
+    // Umbreon (King)
+    case 'k':
+      art = `
+        <path d="M28.5 37 C35 37 37.5 31 35 25.5 C37.5 27.5 41 29 40 33.5 C39 37.5 34.5 39.5 29.5 39.5Z" fill="${c.umbBody}" ${st(c.umbStroke)}/>
+        <path d="M36.2 28 Q38.5 28.8 39.5 31" fill="none" stroke="${c.umbRing}" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M15 39 C14 32 17 26.5 22.5 26.5 C28 26.5 31 32 30 39Z" fill="${c.umbBody}" ${st(c.umbStroke)}/>
+        <path d="M19 31 V39 M26 31 V39" stroke="${c.umbStroke}" stroke-width="0.9"/>
+        <ellipse cx="17" cy="35" rx="1.5" ry="0.8" fill="none" stroke="${c.umbRing}" stroke-width="1.2"/>
+        <ellipse cx="28" cy="35" rx="1.5" ry="0.8" fill="none" stroke="${c.umbRing}" stroke-width="1.2"/>
+        <path d="M17 17 L10 2.5 L20.5 12.5Z" fill="${c.umbBody}" ${st(c.umbStroke)}/>
+        <path d="M28 17 L35 2.5 L24.5 12.5Z" fill="${c.umbBody}" ${st(c.umbStroke)}/>
+        <path d="M12.4 7.4 L16.9 9.6 M32.6 7.4 L28.1 9.6" stroke="${c.umbRing}" stroke-width="1.8" stroke-linecap="round"/>
+        <ellipse cx="22.5" cy="19.5" rx="7.5" ry="7" fill="${c.umbBody}" ${st(c.umbStroke)}/>
+        <circle cx="22.5" cy="15" r="1.8" fill="none" stroke="${c.umbRing}" stroke-width="1.4"/>
+        ${shinyEye(19.4, 20, 1.6, 1.9, c.umbEye, c.umbPupil)}
+        ${shinyEye(25.6, 20, 1.6, 1.9, c.umbEye, c.umbPupil)}
+        <path d="M21.4 23.6 Q22.5 24.5 23.6 23.6" fill="none" stroke="#cbd5e1" stroke-width="0.8"/>
+      `;
+      break;
+  }
+
+  return wrapSvg(pokeBase(color) + art);
+}
+
+/* ==================================================================
  * HARRY POTTER
  * White = Gryffindor & friends (scarlet plinth, gold rim)
  * Black = Slytherin & dark forces (emerald plinth, silver rim)
@@ -876,6 +1071,10 @@ const THEME_CHARACTERS = {
     w: { p: ['Pikachu', 'Thunderbolt'], n: ['Ponyta', 'Flame Charge'], b: ['Bulbasaur', 'Vine Whip'], r: ['Snorlax', 'Body Slam'], q: ['Mew', 'Psychic'], k: ['Charizard', 'Flamethrower'] },
     b: { p: ['Gastly', 'Lick'], n: ['Umbreon', 'Dark Pulse'], b: ['Haunter', 'Shadow Punch'], r: ['Onix', 'Rock Slide'], q: ['Gengar', 'Shadow Ball'], k: ['Mewtwo', 'Psystrike'] },
   },
+  eevee: {
+    w: { p: ['Eevee', 'Swift'], n: ['Flareon', 'Flare Blitz'], b: ['Jolteon', 'Thunderbolt'], r: ['Vaporeon', 'Hydro Pump'], q: ['Espeon', 'Psychic'], k: ['Umbreon', 'Dark Pulse'] },
+    b: { p: ['Eevee', 'Swift'], n: ['Flareon', 'Flare Blitz'], b: ['Jolteon', 'Thunderbolt'], r: ['Vaporeon', 'Hydro Pump'], q: ['Espeon', 'Psychic'], k: ['Umbreon', 'Dark Pulse'] },
+  },
   wizarding: {
     w: { p: ['Hedwig', 'Owl Post Swoop'], n: ['Buckbeak', 'Hippogriff Charge'], b: ['Harry Potter', 'Expelliarmus'], r: ['Hagrid', 'Umbrella Hex'], q: ['Hermione Granger', 'Petrificus Totalus'], k: ['Albus Dumbledore', 'Expulso'] },
     b: { p: ['Dementor', "Dementor's Kiss"], n: ['Thestral', 'Shadow Gallop'], b: ['Severus Snape', 'Sectumsempra'], r: ['The Basilisk', 'Petrifying Gaze'], q: ['Bellatrix Lestrange', 'Confringo'], k: ['Lord Voldemort', 'Avada Kedavra'] },
@@ -922,6 +1121,12 @@ export const BUILTIN_PIECE_THEMES = {
     name: 'Pokémon',
     builtin: true,
     getSvg: pokemonPiece,
+  },
+  eevee: {
+    id: 'eevee',
+    name: 'Eevee',
+    builtin: true,
+    getSvg: eeveePiece,
   },
   wizarding: {
     id: 'wizarding',

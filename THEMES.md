@@ -65,7 +65,23 @@ Full character illustrations (`POKEMON_ART` + `pokemonPiece` in `src/themes.js`)
   | `k` (King) | **Charizard** | Flamethrower | **Mewtwo** | Psystrike |
 - **Battle Arena**: `pokemon` (Game Boy LCD Battle).
 
-### 6. Harry Potter (`wizarding` / `themes/harry-potter.json`)
+### 6. Eevee (`eevee` / `themes/eevee.json`)
+Eevee & Eeveelutions set (`EEVEE_PALETTE` + `eeveePiece` in `src/themes.js`) using lighter sunlit shades for White and darker moonlit shades for Black, paired with side-identifying ball plinths (`pokeBase(color)`).
+- **Side Plinths & Shades**:
+  - **White (Light Shades)**: Bright/pastel fur & fin palettes on a red-and-white Poké Ball plinth.
+  - **Black (Dark Shades)**: Deeper/richer fur & fin palettes on a purple Master Ball plinth.
+- **Characters & Signature Moves (`THEME_CHARACTERS.eevee`)**:
+  | Key | Character | Signature Move | Visual Highlights |
+  | :--- | :--- | :--- | :--- |
+  | `p` (Pawn) | **Eevee** | Swift | Fluffy mane ruff, big fox ears, cream-tipped bushy tail |
+  | `n` (Knight) | **Flareon** | Flare Blitz | Flame-shaped mane, forehead tuft, huge fluffy yellow/amber tail |
+  | `b` (Bishop) | **Jolteon** | Thunderbolt | Spiky starburst neck collar, spiky tail tuft, jagged cheeks |
+  | `r` (Rook) | **Vaporeon** | Hydro Pump | Three webbed head/ear fins, pleated neck frill, forked mermaid tail |
+  | `q` (Queen) | **Espeon** | Psychic | Forehead ruby gem, tall pointed ears, forked twin-tip tail |
+  | `k` (King) | **Umbreon** | Dark Pulse | Glowing gold forehead, ear, leg, and tail rings; crimson eyes |
+- **Battle Arena**: `pokemon` (Game Boy LCD Battle).
+
+### 7. Harry Potter (`wizarding` / `themes/harry-potter.json`)
 Character portraits (`HARRY_POTTER_ART` + `wizardingPiece` in `src/themes.js`) with side-identifying house plinths (`hpBase(color)`) and curly-hair helper (`hairCurls`).
 - **Side Plinths**:
   - **White (Order / Hogwarts)**: Scarlet plinth with gold rim.
@@ -81,7 +97,7 @@ Character portraits (`HARRY_POTTER_ART` + `wizardingPiece` in `src/themes.js`) w
   | `k` (King) | **Albus Dumbledore** (starry hat & beard) | Expulso | **Lord Voldemort** (with Nagini) | Avada Kedavra |
 - **Battle Arena**: `wizarding` (Wizard's Duel).
 
-### 7. Medieval Humans (`medieval` / `themes/medieval-humans.json`)
+### 8. Medieval Humans (`medieval` / `themes/medieval-humans.json`)
 Human character figures in medieval attire (`medievalPiece`, `MEDIEVAL_PALETTE`, `MEDIEVAL_SKIN` in `src/themes.js`). Skin tones vary by role (`MEDIEVAL_SKIN`) rather than by side, while armour, heraldry, and plinths clearly separate White and Black.
 - **Colors & Plinths**:
   - **White (Ivory & Royal Blue/Gold Kingdom)**: Ivory plinth with gold rim (`#d97706`), white/silver armour, royal blue royal mantles, gold crosses/emblems.
@@ -105,7 +121,7 @@ When **Settings → Capture Battle Animation** (`settings.captureAnimation`) is 
 
 ### Mixed-Theme Resolution & Character Lookup
 Because White and Black can use different themes:
-1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `wizarding` / `medieval`) first, then defender's special theme, otherwise `standard`.
+1. `resolveArenaType(attackerThemeId, defenderThemeId)` selects the arena: attacker's special theme (`pokemon` / `eevee` → `pokemon`, `wizarding`, `medieval`) first, then defender's special theme, otherwise `standard`.
 2. `describePiece(themeId, piece)` calls `getPieceCharacter(themeId, piece.color, piece.type)` from `src/themes.js` to get `{ name, move }`, falling back to a generic title (e.g. `"White Queen"`) for non-character themes.
 3. `MOVE_FX` in `src/battle.js` maps each signature move string to a hex colour and sets the `--fx` CSS custom property (plus `.has-fx` class) on `#battleStage`.
 

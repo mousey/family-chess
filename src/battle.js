@@ -29,6 +29,9 @@ const MOVE_FX = {
   'Shadow Punch': '#7c3aed',  // Ghost
   'Rock Slide': '#a16207',    // Rock
   'Shadow Ball': '#6d28d9',   // Ghost
+  Swift: '#fef08a',           // Normal (Eevee)
+  'Flare Blitz': '#f97316',   // Fire (Flareon)
+  'Hydro Pump': '#38bdf8',    // Water (Vaporeon)
   // Harry Potter — spell / attack colours
   'Owl Post Swoop': '#f8fafc',
   'Hippogriff Charge': '#fbbf24',
@@ -59,9 +62,14 @@ function describePiece(themeId, piece) {
 }
 
 function resolveArenaType(attackerThemeId, defenderThemeId) {
-  const special = new Set(['pokemon', 'wizarding', 'medieval']);
-  if (special.has(attackerThemeId)) return attackerThemeId;
-  if (special.has(defenderThemeId)) return defenderThemeId;
+  const arenaMap = {
+    pokemon: 'pokemon',
+    eevee: 'pokemon',
+    wizarding: 'wizarding',
+    medieval: 'medieval',
+  };
+  if (arenaMap[attackerThemeId]) return arenaMap[attackerThemeId];
+  if (arenaMap[defenderThemeId]) return arenaMap[defenderThemeId];
   return 'standard';
 }
 
